@@ -1,7 +1,8 @@
-from django.shortcuts import render, get_object_or_404
-from django.views.generic import ListView
+from django.shortcuts import render, get_object_or_404, redirect
+from django.views.generic import ListView, TemplateView
 from django.db.models import F, Q, Count, Subquery, OuterRef, Avg
-from .models import Book, Review
+from .models import Book, Review, Order
+from .forms import CheckoutForm
 
 class ShowcaseHomeView(ListView):
     """
@@ -48,3 +49,45 @@ def book_detail(request, pk):
     book = get_object_or_404(Book.objects.select_related('author'), pk=pk)
     
     return render(request, 'showcase/book_detail.html', {'book': book})
+
+class LandingPageView(TemplateView):
+    template_name = 'showcase/landing.html'
+
+class AboutPageView(TemplateView):
+    template_name = 'showcase/about.html'
+
+def checkout(request, pk):
+    book = get_object_or_404(Book, pk=pk)
+    
+    if request.method == 'POST':
+        form = CheckoutForm(request.POST)
+        if form.is_valid():
+            shipping_option = form.cleaned_data['shipping_option']
+            
+            # Calculate shipping cost
+            shipping_cost = 5.00
+            if shipping_option == 'EXP':
+                shipping_cost = 15.00
+            elif shipping_option == 'ON':
+                shipping_cost = 25.00
+                
+            total_price = float(book.price) + shipping_cost
+            
+            # Create order
+            order = Order.objects.create(
+                book=book,
+                user=request.user if request.user.is_authenticated else None,
+                shipping_option=shipping_option,
+                total_price=total_price,
+                status='Processed'
+            )
+            
+            # In a real app we'd process the CC here. Since it's mock, we just succeed.
+            return redirect('showcase:order_success')
+    else:
+        form = CheckoutForm()
+        
+    return render(request, 'showcase/checkout.html', {'book': book, 'form': form})
+
+def order_success(request):
+    return render(request, 'showcase/order_success.html')

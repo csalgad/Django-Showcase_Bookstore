@@ -47,3 +47,19 @@ class UserProfile(models.Model):
 
     def __str__(self):
         return f'{self.user.username} Profile'
+
+class Order(models.Model):
+    SHIPPING_CHOICES = [
+        ('STD', 'Standard Shipping ($5.00)'),
+        ('EXP', 'Express Shipping ($15.00)'),
+        ('ON', 'Overnight Shipping ($25.00)'),
+    ]
+    book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name='orders')
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='orders')
+    shipping_option = models.CharField(max_length=3, choices=SHIPPING_CHOICES, default='STD')
+    total_price = models.DecimalField(max_digits=8, decimal_places=2)
+    created_at = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(max_length=20, default='Processed')
+
+    def __str__(self):
+        return f"Order #{self.pk} - {self.book.title}"

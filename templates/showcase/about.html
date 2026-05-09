@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us - Django Showcase{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+    <h1 style="margin-bottom: 1rem; font-size: 2.5rem;">About the Company</h1>
+    <p class="text-muted" style="margin-bottom: 2rem; line-height: 1.6;">
+        Founded in 2026, Django Showcase started with a simple mission: to demonstrate the full power of the Django web framework in a premium, beautifully designed package. We believe that robust backend architecture and stunning frontend design should go hand-in-hand.
+    </p>
+
+    <h2 style="margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">The C-Suite</h2>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div class="card" style="background: rgba(255,255,255,0.02);">
+            <h3 style="color: var(--accent-color); margin-bottom: 0.5rem;">Jane Doe</h3>
+            <p style="font-weight: bold; margin-bottom: 0.5rem;">Chief Executive Officer</p>
+            <p class="text-muted" style="font-size: 0.9rem;">Jane brings 15 years of industry experience and a vision for combining performance with aesthetics.</p>
+        </div>
+        <div class="card" style="background: rgba(255,255,255,0.02);">
+            <h3 style="color: var(--accent-color); margin-bottom: 0.5rem;">John Smith</h3>
+            <p style="font-weight: bold; margin-bottom: 0.5rem;">Chief Technology Officer</p>
+            <p class="text-muted" style="font-size: 0.9rem;">The architectural mastermind behind our highly optimized ORM queries and seamless user experiences.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

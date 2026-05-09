@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome - Django Showcase{% endblock %}
+
+{% block content %}
+<div class="card" style="text-align: center; padding: 4rem 2rem; max-width: 800px; margin: 0 auto;">
+    <h1 style="font-size: 3.5rem; margin-bottom: 1rem; background: linear-gradient(90deg, #3b82f6, #a855f7); -webkit-background-clip: text; color: transparent;">Welcome to Django Showcase</h1>
+    <p class="text-muted" style="font-size: 1.2rem; margin-bottom: 2rem;">
+        Discover the most powerful and secret features of Django in our beautifully designed bookstore.
+    </p>
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a href="{% url 'showcase:store' %}" class="btn" style="padding: 1rem 2rem; font-size: 1.1rem; border-radius: 8px;">Browse the Store</a>
+        <a href="{% url 'showcase:about' %}" class="btn" style="padding: 1rem 2rem; font-size: 1.1rem; border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: var(--text-color);">Learn About Us</a>
+    </div>
+</div>
+{% endblock %}

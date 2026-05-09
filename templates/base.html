@@ -10,8 +10,10 @@
 </head>
 <body>
     <nav>
-        <a href="{% url 'showcase:home' %}"><h1>Django Showcase</h1></a>
-        <div>
+        <a href="{% url 'showcase:landing' %}"><h1>Django Showcase</h1></a>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <a href="{% url 'showcase:store' %}">Store</a>
+            <a href="{% url 'showcase:about' %}">About Us</a>
             <a href="/admin/" target="_blank">Admin Panel</a>
         </div>
     </nav>

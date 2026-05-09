@@ -3,7 +3,10 @@
 {% block title %}{{ book.title }} - Django Showcase{% endblock %}
 
 {% block content %}
-    <a href="{% url 'showcase:home' %}" style="color: var(--accent-color); text-decoration: none; margin-bottom: 2rem; display: inline-block;">&larr; Back to Books</a>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <a href="{% url 'showcase:store' %}" style="color: var(--accent-color); text-decoration: none;">&larr; Back to Books</a>
+        <a href="{% url 'showcase:checkout' book.pk %}" class="btn" style="background: var(--accent-color); color: white; padding: 0.5rem 1rem; border-radius: 4px; text-decoration: none; font-weight: bold;">Buy Now</a>
+    </div>
 
     <div class="card" style="max-width: 800px; margin: 0 auto;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start;">

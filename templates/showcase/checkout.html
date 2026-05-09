@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout - {{ book.title }}{% endblock %}
+
+{% block content %}
+<div style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+    <!-- Order Summary -->
+    <div class="card">
+        <h2 style="margin-bottom: 1.5rem;">Order Summary</h2>
+        <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div style="flex: 1;">
+                <h3 style="margin-bottom: 0.5rem;">{{ book.title }}</h3>
+                <p class="text-muted">By {{ book.author.name }}</p>
+            </div>
+            <div style="font-size: 1.2rem; font-weight: bold;">
+                ${{ book.price }}
+            </div>
+        </div>
+        
+        <div style="margin-bottom: 1.5rem;">
+            <p style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span class="text-muted">Subtotal</span>
+                <span>${{ book.price }}</span>
+            </p>
+            <p style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span class="text-muted">Shipping</span>
+                <span id="shipping-cost">Calculated at checkout</span>
+            </p>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; font-size: 1.5rem; font-weight: bold; color: var(--accent-color);">
+            <span>Total</span>
+            <span id="total-price">${{ book.price }}</span>
+        </div>
+    </div>
+
+    <!-- Checkout Form -->
+    <div class="card">
+        <h2 style="margin-bottom: 1.5rem;">Payment Details</h2>
+        <form method="POST">
+            {% csrf_token %}
+            
+            {% if form.errors %}
+                <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #fca5a5; padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+                    Please correct the errors below.
+                </div>
+            {% endif %}
+
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Full Name</label>
+                {{ form.full_name }}
+                {% if form.full_name.errors %}<p style="color: #fca5a5; font-size: 0.8rem; margin-top: 0.25rem;">{{ form.full_name.errors.0 }}</p>{% endif %}
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Shipping Address</label>
+                {{ form.address }}
+                {% if form.address.errors %}<p style="color: #fca5a5; font-size: 0.8rem; margin-top: 0.25rem;">{{ form.address.errors.0 }}</p>{% endif %}
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Shipping Method</label>
+                {{ form.shipping_option }}
+            </div>
+
+            <h3 style="margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">Credit Card</h3>
+
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Card Number</label>
+                {{ form.card_number }}
+                {% if form.card_number.errors %}<p style="color: #fca5a5; font-size: 0.8rem; margin-top: 0.25rem;">{{ form.card_number.errors.0 }}</p>{% endif %}
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Expiry (MM/YY)</label>
+                    {{ form.expiry_date }}
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">CVV</label>
+                    {{ form.cvv }}
+                    {% if form.cvv.errors %}<p style="color: #fca5a5; font-size: 0.8rem; margin-top: 0.25rem;">{{ form.cvv.errors.0 }}</p>{% endif %}
+                </div>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; padding: 1rem; font-size: 1.1rem; background: var(--accent-color); border-radius: 8px;">Complete Purchase</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Simple script to update pricing dynamically based on shipping dropdown
+    const bookPrice = parseFloat("{{ book.price }}");
+    const shippingSelect = document.getElementById("id_shipping_option");
+    const shippingCostSpan = document.getElementById("shipping-cost");
+    const totalPriceSpan = document.getElementById("total-price");
+
+    function updatePrices() {
+        let shippingCost = 5.00;
+        if (shippingSelect.value === 'EXP') shippingCost = 15.00;
+        if (shippingSelect.value === 'ON') shippingCost = 25.00;
+
+        shippingCostSpan.textContent = "$" + shippingCost.toFixed(2);
+        totalPriceSpan.textContent = "$" + (bookPrice + shippingCost).toFixed(2);
+    }
+
+    shippingSelect.addEventListener('change', updatePrices);
+    updatePrices(); // Initial call
+</script>
+
+<style>
+    .form-control {
+        width: 100%;
+        padding: 0.75rem;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 4px;
+        color: white;
+        font-family: inherit;
+    }
+    .form-control:focus {
+        outline: none;
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+</style>
+{% endblock %}
